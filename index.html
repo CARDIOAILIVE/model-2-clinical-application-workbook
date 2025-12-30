@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Workbooks - Module 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2C5F7D;
+            --light-blue: #52B5E5;
+            --accent-red: #FF6B6B;
+            --success-green: #2C5F2D;
+            --warning-yellow: #FFC107;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+        }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: var(--text-dark); background: var(--page-bg); }
+        .hero { background: linear-gradient(135deg, var(--light-blue) 0%, var(--primary-blue) 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 30px; }
+        .workbook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin: 40px 0; }
+        .workbook-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .workbook-card:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .workbook-header { background: var(--primary-blue); color: white; padding: 25px; }
+        .workbook-week { font-size: 0.9rem; opacity: 0.9; margin-bottom: 8px; }
+        .workbook-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 10px; }
+        .workbook-subtitle { font-size: 0.95rem; opacity: 0.9; }
+        .workbook-body { padding: 25px; }
+        .workbook-meta { display: flex; justify-content: space-between; margin-bottom: 20px; padding: 15px; background: var(--page-bg); border-radius: 8px; }
+        .meta-item { text-align: center; }
+        .meta-value { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); }
+        .meta-label { font-size: 0.85rem; color: var(--text-light); margin-top: 5px; }
+        .workbook-description { color: var(--text-dark); line-height: 1.7; margin-bottom: 20px; }
+        .exercise-list { list-style: none; margin: 20px 0; }
+        .exercise-list li { padding: 12px; margin: 8px 0; background: var(--page-bg); border-radius: 8px; display: flex; align-items: center; gap: 12px; }
+        .exercise-icon { width: 35px; height: 35px; background: var(--light-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .difficulty-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+        .difficulty-beginner { background: #C8E6C9; color: var(--success-green); }
+        .difficulty-intermediate { background: #FFF9C4; color: #F57F17; }
+        .difficulty-advanced { background: #FFCDD2; color: #C62828; }
+        .workbook-footer { padding: 0 25px 25px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 12px 25px; background: var(--primary-blue); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s; }
+        .btn:hover { background: #1B5A8A; transform: translateY(-2px); }
+        .btn-success { background: var(--success-green); }
+        .info-box { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border-left: 5px solid var(--warning-yellow); padding: 25px; margin: 40px 0; border-radius: 10px; }
+        footer { background: linear-gradient(135deg, var(--primary-blue), #1B5A8A); color: white; padding: 40px 20px; text-align: center; margin-top: 80px; }
+        @media (max-width: 768px) { .workbook-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>📝 Interactive Workbooks</h1>
+        <p style="font-size: 1.2rem; margin-top: 15px;">Module 2: Clinical Applications</p>
+    </div>
+
+    <section class="container">
+        <div class="info-box">
+            <h3 style="color: #F57F17; margin-bottom: 15px;">💡 How to Use These Workbooks</h3>
+            <p style="line-height: 1.8;">
+                Each workbook contains hands-on exercises, case-based questions, and practical applications.
+                Complete exercises at your own pace, and use the answer keys to check your understanding.
+                All workbooks include fillable PDFs and editable formats for your convenience.
+            </p>
+        </div>
+
+        <h2 class="section-title">Week 5: AI in Cardiac Imaging</h2>
+        <div class="workbook-grid">
+            <div class="workbook-card">
+                <div class="workbook-header">
+                    <div class="workbook-week">WEEK 5 • WORKBOOK 1</div>
+                    <h3 class="workbook-title">Echocardiography AI</h3>
+                    <div class="workbook-subtitle">Automated Analysis & Interpretation</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">15</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">3-4h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">25</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Practice interpreting AI-generated echo measurements, quality assessments, and automated reports.
+                        Includes real patient cases with ground truth annotations.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>EF Calculation Validation</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Automated Valve Assessment</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>View Classification Accuracy</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Strain Analysis Interpretation</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://answerkes-5-1.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://cardioai-echo-workbook.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+
+            <div class="workbook-card">
+                <div class="workbook-header" style="background: var(--light-blue);">
+                    <div class="workbook-week">WEEK 5 • WORKBOOK 2</div>
+                    <h3 class="workbook-title">Cardiac MRI/CT AI</h3>
+                    <div class="workbook-subtitle">Cross-Sectional Imaging Analysis</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">20</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">4-5h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">30</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Hands-on practice with cardiac MRI segmentation, tissue characterization, CT calcium scoring, and FFR-CT interpretation.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>Chamber Volume Quantification</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Scar Detection & Mapping</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>Calcium Score Interpretation</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>FFR-CT Clinical Application</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://answerkeys-5-2.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://cardiac-mri-imaging.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Week 6: AI in Electrophysiology</h2>
+        <div class="workbook-grid">
+            <div class="workbook-card">
+                <div class="workbook-header">
+                    <div class="workbook-week">WEEK 6 • WORKBOOK 1</div>
+                    <h3 class="workbook-title">ECG AI Interpretation</h3>
+                    <div class="workbook-subtitle">Pattern Recognition & Prediction</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">25</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">4-5h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">50</div>
+                            <div class="meta-label">ECGs</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Practice with AI-ECG interpretation including hyperkalemia detection, LV dysfunction prediction, and AF screening algorithms.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>AI-Detected Hyperkalemia Cases</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>LV Dysfunction Prediction</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>AF Screening Algorithms</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Hidden Pattern Recognition</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://cardioai-workbook61-answerkey.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://cardioai-ecg-interpretation.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+
+            <div class="workbook-card">
+                <div class="workbook-header" style="background: var(--light-blue);">
+                    <div class="workbook-week">WEEK 6 • WORKBOOK 2</div>
+                    <h3 class="workbook-title">Wearables & Monitoring</h3>
+                    <div class="workbook-subtitle">Device Data Interpretation</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">18</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">3-4h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">35</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Analyze wearable device data, evaluate AI alerts, and make clinical decisions based on remote monitoring information.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>Apple Watch ECG Review</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Patch Monitor Data Analysis</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>Alert Triage & Prioritization</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Patient Management Scenarios</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://wearables-monitoring.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://wearables-monitoring.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Week 7: AI in Heart Failure</h2>
+        <div class="workbook-grid">
+            <div class="workbook-card">
+                <div class="workbook-header">
+                    <div class="workbook-week">WEEK 7 • WORKBOOK 1</div>
+                    <h3 class="workbook-title">HF Risk Stratification</h3>
+                    <div class="workbook-subtitle">Prediction Models & Analysis</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">20</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">4-5h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">40</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Apply ML-based risk prediction models, interpret hospitalization forecasts, and develop personalized management strategies.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>Risk Score Calculation & Interpretation</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Hospitalization Prediction Models</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>Treatment Response Prediction</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Personalized Care Pathways</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://answerkeys-71.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://cardioai-risk-stratification.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+
+            <div class="workbook-card">
+                <div class="workbook-header" style="background: var(--light-blue);">
+                    <div class="workbook-week">WEEK 7 • WORKBOOK 2</div>
+                    <h3 class="workbook-title">Remote HF Monitoring</h3>
+                    <div class="workbook-subtitle">Device Data & Alert Management</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">22</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">4-5h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">45</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Interpret CardioMEMS data, respond to device alerts, and optimize remote monitoring protocols using AI insights.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>CardioMEMS Pressure Trends</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Multi-Sensor Data Fusion</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>Decompensation Early Detection</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Medication Optimization</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://answerkeys72.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://remote-hf-monitoring.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Week 8: AI in Interventional Cardiology</h2>
+        <div class="workbook-grid">
+            <div class="workbook-card">
+                <div class="workbook-header">
+                    <div class="workbook-week">WEEK 8 • WORKBOOK 1</div>
+                    <h3 class="workbook-title">FFR-CT & Planning</h3>
+                    <div class="workbook-subtitle">Physiological Assessment</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">18</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">3-4h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">30</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Practice FFR-CT interpretation, lesion assessment, and PCI planning using AI-powered analysis tools.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>FFR-CT Report Interpretation</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Lesion Significance Assessment</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>Procedural Planning Scenarios</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Cost-Effectiveness Analysis</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://answerkeys-81.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://ffr-ct-procedural-planning.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+
+            <div class="workbook-card">
+                <div class="workbook-header" style="background: var(--light-blue);">
+                    <div class="workbook-week">WEEK 8 • WORKBOOK 2</div>
+                    <h3 class="workbook-title">IVUS/OCT AI Analysis</h3>
+                    <div class="workbook-subtitle">Intravascular Imaging</div>
+                </div>
+                <div class="workbook-body">
+                    <div class="workbook-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">20</div>
+                            <div class="meta-label">Exercises</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">4-5h</div>
+                            <div class="meta-label">Duration</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">35</div>
+                            <div class="meta-label">Cases</div>
+                        </div>
+                    </div>
+                    <p class="workbook-description">
+                        Interpret AI-assisted IVUS/OCT analysis, optimize stent deployment, and assess plaque characteristics.
+                    </p>
+                    <ul class="exercise-list">
+                        <li>
+                            <div class="exercise-icon">1</div>
+                            <div style="flex: 1;">
+                                <div>Automated Lumen Detection</div>
+                                <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">2</div>
+                            <div style="flex: 1;">
+                                <div>Plaque Characterization</div>
+                                <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">3</div>
+                            <div style="flex: 1;">
+                                <div>Stent Optimization Analysis</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="exercise-icon">4</div>
+                            <div style="flex: 1;">
+                                <div>Vulnerable Plaque Detection</div>
+                                <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="workbook-footer">
+                    <a href="https://answerkeys-82.vercel.app/" target="_blank" class="btn btn-success">✅ Answer Key</a>
+                    <a href="https://ivus-oct-ai-analysis.vercel.app/" target="_blank" class="btn" style="background: #7B1FA2;">🚀 Interactive App</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="../index.html" class="btn" style="padding: 15px 40px; font-size: 1rem;">← Back to Module Overview</a>
+        </div>
+    </section>
+
+    <footer>
+        <h3>📝 Interactive Workbooks</h3>
+        <p style="margin-top: 15px;">Module 2: Clinical Applications of AI in Cardiovascular Medicine</p>
+        <p style="margin-top: 20px;">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec9f999c9c839e98ac8f8d9e8885838d8580859a89c28f8381">[email&#160;protected]</a> | 📱 +1 (614) 967-8728</p>
